@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sales & Revenue Analysis Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">S</span><div><b>SalesScope</b><small>BUSINESS INTELLIGENCE</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <div class="nav active"><span>▦</span> Overview</div>
+      <div class="nav"><span>▤</span> Sales analytics</div>
+      <div class="nav"><span>◷</span> Performance</div>
+      <div class="side-bottom"><div class="avatar">BI</div><div><b>Analytics workspace</b><small>Local dashboard</small></div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">BUSINESS INTELLIGENCE / OVERVIEW</div><h1>Sales & Revenue <em>Analysis</em></h1><p class="subtitle">Track sales performance, understand trends, and discover what drives growth.</p></div>
+        <div class="actions"><label class="upload-btn" for="fileInput">＋ Import data</label><input id="fileInput" type="file" accept=".csv,.xlsx,.xls"><button id="resetBtn" class="ghost-btn">Reset filters</button></div>
+      </header>
+      <section class="filterbar">
+        <div class="filter-title">FILTER DATA</div>
+        <label>Month<select id="monthFilter"><option value="">All months</option></select></label>
+        <label>Category<select id="categoryFilter"><option value="">All categories</option></select></label>
+        <label>Segment<select id="segmentFilter"><option value="">All segments</option></select></label>
+        <label>City<select id="cityFilter"><option value="">All cities</option></select></label>
+        <div class="dataset-status" id="dataStatus">Sample dataset · 300 orders</div>
+      </section>
+      <section class="kpis">
+        <article class="kpi"><div class="kpi-top"><span>Total sales</span><span class="kpi-icon">↗</span></div><strong id="salesKpi">—</strong><small>Revenue generated</small></article>
+        <article class="kpi"><div class="kpi-top"><span>Total profit</span><span class="kpi-icon">◈</span></div><strong id="profitKpi">—</strong><small>Profit contribution</small></article>
+        <article class="kpi"><div class="kpi-top"><span>Total orders</span><span class="kpi-icon">▣</span></div><strong id="ordersKpi">—</strong><small>Unique orders</small></article>
+        <article class="kpi"><div class="kpi-top"><span>Customers</span><span class="kpi-icon">♙</span></div><strong id="customersKpi">—</strong><small>Unique customers</small></article>
+        <article class="kpi"><div class="kpi-top"><span>Units sold</span><span class="kpi-icon">□</span></div><strong id="quantityKpi">—</strong><small>Total quantity</small></article>
+      </section>
+      <section class="content-grid">
+        <article class="panel wide"><div class="panel-head"><div><h2>Sales performance</h2><p>Monthly revenue and profit overview</p></div><span class="tag">MONTHLY TREND</span></div><div class="chart-wrap"><canvas id="monthlyChart"></canvas></div></article>
+        <article class="panel"><div class="panel-head"><div><h2>Sales by category</h2><p>Revenue mix across categories</p></div></div><div class="chart-wrap short"><canvas id="categoryChart"></canvas></div></article>
+        <article class="panel"><div class="panel-head"><div><h2>Sales by segment</h2><p>Customer segment contribution</p></div></div><div class="chart-wrap short"><canvas id="segmentChart"></canvas></div></article>
+        <article class="panel"><div class="panel-head"><div><h2>Top 5 products</h2><p>Highest revenue-generating products</p></div><span class="tag">BY SALES</span></div><div class="chart-wrap medium"><canvas id="productsChart"></canvas></div></article>
+        <article class="panel"><div class="panel-head"><div><h2>Top 5 customers</h2><p>Customers ranked by sales</p></div><span class="tag">BY SALES</span></div><div class="chart-wrap medium"><canvas id="customersChart"></canvas></div></article>
+        <article class="panel wide"><div class="panel-head"><div><h2>Sales vs profit by city</h2><p>Compare revenue and profit across locations</p></div><span class="tag">CITY COMPARISON</span></div><div class="chart-wrap"><canvas id="cityChart"></canvas></div></article>
+      </section>
+      <footer>SalesScope · Sales & Revenue Analysis Dashboard <span>Import a CSV or Excel file to analyze your own data.</span></footer>
+    </main>
+  </div>
+  <div id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body></html>
